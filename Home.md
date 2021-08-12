@@ -1,6 +1,6 @@
 Welcome to the Born2beRoot wiki!
 
-0. Step: Setting up the virtual machine on virtualbox:
+## 0. Step: Setting up the virtual machine on virtualbox:
 - download the latest Debian distribution
 
 - click on new button in virtualbox and go through the steps with continue
@@ -13,7 +13,7 @@ Welcome to the Born2beRoot wiki!
 
 - your virtual machine can now be started and installed.
 
-1. Step: The installation process:
+## 1. Step: The installation process:
 - choose install without GUI
 - choose language and time zones
 - enter root password and a username and its password (these pw will be changed later)
@@ -39,7 +39,7 @@ Welcome to the Born2beRoot wiki!
 - the last settings consist of installing the MBR as well as selecting the file so you do not have to boot manually each time.
 - done. you can start your virtual machine and enter the encryption password to access the terminal.
 
-2. Step: Installing sudo:
+## 2. Step: Installing sudo:
 - type in the command: "su -" (switch user to root)
 - enter the password and type: apt update
 - type: apt upgrade
@@ -47,7 +47,7 @@ Welcome to the Born2beRoot wiki!
 - next add your normal user to the sudo group by typing: /sbin/usermod -aG sudo <USERNAME>
 - using the comman "groups <USERNAME>" you can verify if the group assignment was successful.
 
-3. Step: Install ssh:
+## 3. Step: Install ssh:
 - the following are the commands that need to be typed in:
 - "sudo apt install openssh-server"
 - using "sudo systemctl status ssh" to check whether ssh is active.
@@ -58,7 +58,7 @@ Welcome to the Born2beRoot wiki!
 - exit nano editor by pressing "ctrl" and "X".
 - type in "sudo service ssh restart"
 
-4. Step: Setting up UFW Firewall:
+## 4. Step: Setting up UFW Firewall:
 - "sudo apt install ufw"
 - "sudo ufw default deny incoming"
 - "sudo ufw default allow outgoing"
@@ -66,11 +66,11 @@ Welcome to the Born2beRoot wiki!
 - "sudo systemctl enable ufw"
 - use "sudo systemctl status ufw" to check the status
 
-5. Step: Creating a new usergroup:
+## 5. Step: Creating a new usergroup:
 - "sudo groupadd user42" to create the group named "user42"
 - "sudo usermod -aG user42 <YOURINTRA>" to add your user to the group
 
-6. Step: Changing/ Adding the Password Policy:
+## 6. Step: Changing/ Adding the Password Policy:
 - install the password policy software: "sudo apt install libpam-cracklib"
 - edit the config file: "sudo nano /etc/pam.d/common-password"
 - find the line "password requisite" and edit the line with the correct criteria as follows:
@@ -82,7 +82,7 @@ Welcome to the Born2beRoot wiki!
 - Now Very IMPORTANT: change the passwords for root and your user before shutting down the virtual machine or you wont be able to login anymore!
 - change the passwords be using "passwd <USERNAME>"
 
-7. Step: Editting the Sudoer file:
+## 7. Step: Editting the Sudoer file:
 - "sudo visudo"
 - edit by adding: 
 - Defaults    passwd_tries=3
@@ -95,7 +95,7 @@ Welcome to the Born2beRoot wiki!
 - Defaults    secure_path="...:/snap/bin"
 - save and exit file
 
-8. Step: Creating the cron job for monitoring.sh
+## 8. Step: Creating the cron job for monitoring.sh
 - "apt install cron"
 - "sudo crontab -e"
 - write the following command into file: "*/10 * * * * bash /monitoring.sh"
