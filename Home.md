@@ -52,4 +52,56 @@ Welcome to the Born2beRoot wiki!
 - "sudo apt install openssh-server"
 - using "sudo systemctl status ssh" to check whether ssh is active.
 - "sudo nano /etc/ssh/sshd_config" to configure the file
-- 
+- delete the hash before "port" and assign it 4242.
+- delete the hash before "PermitRootLogin"
+- save the file by pressing "ctrl" and "O"
+- exit nano editor by pressing "ctrl" and "X".
+- type in "sudo service ssh restart"
+
+4. Step: Setting up UFW Firewall:
+- "sudo apt install ufw"
+- "sudo ufw default deny incoming"
+- "sudo ufw default allow outgoing"
+- "sudo ufw allow 4242"
+- "sudo systemctl enable ufw"
+- use "sudo systemctl status ufw" to check the status
+
+5. Step: Creating a new usergroup:
+- "sudo groupadd user42" to create the group named "user42"
+- "sudo usermod -aG user42 <YOURINTRA>" to add your user to the group
+
+6. Step: Changing/ Adding the Password Policy:
+- install the password policy software: "sudo apt install libpam-cracklib"
+- edit the config file: "sudo nano /etc/pam.d/common-password"
+- find the line "password requisite" and edit the line with the correct criteria as follows:
+- "retry=3 minlen=10 maxrepeat=3 ucredit=-1 dcredit=-1 difok=7 reject_username enforce_for_root"
+- save and exit the file.
+- Next: "sudo nano /etc/login.defs"
+- scroll down and change the value for PASS_MAX_DAYS, PASS_MIN_DAYS and PASS_WARN_AGE
+
+- Now Very IMPORTANT: change the passwords for root and your user before shutting down the virtual machine or you wont be able to login anymore!
+- change the passwords be using "passwd <USERNAME>"
+
+7. Step: Editting the Sudoer file:
+- "sudo visudo"
+- edit by adding: 
+- Defaults    passwd_tries=3
+- Defaults    badpass_message="individual message"
+- Defaults    requiretty
+- Defaults    log_input
+- Defaults    log_output
+- Defaults    logfile="/var/log/sudo/sudo.log"
+- Defaults    iolog_dir="/var/log/sudo"
+- Defaults    secure_path="...:/snap/bin"
+- save and exit file
+
+8. Step: Creating the cron job for monitoring.sh
+- "apt install cron"
+- "sudo crontab -e"
+- write the following command into file: "*/10 * * * * bash /monitoring.sh"
+- save and exit the file.
+- go to root directory and create the monitoring.sh
+
+These are all mandatory solutions; the partitioning at the beginning is built after the bonus part.
+For futher Bonus tasks you will have to do your own research. Until next time.
+
