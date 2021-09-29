@@ -78,6 +78,9 @@ Welcome to the Born2beRoot wiki!
 - save and exit the file.
 - Next: "sudo nano /etc/login.defs"
 - scroll down and change the value for PASS_MAX_DAYS, PASS_MIN_DAYS and PASS_WARN_AGE
+- in order to change the values for PASS_MAX_DAYS, PASS_MIN_DAYS for your root and normal user, you need the commands:
+- "chage -M 30 <username>"
+- "chage -m 2 <username>"
 
 - Now Very IMPORTANT: change the passwords for root and your user before shutting down the virtual machine or you wont be able to login anymore!
 - change the passwords be using "passwd <USERNAME>"
